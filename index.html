@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noble Research — Index Options Research &amp; Risk Architecture</title>
+  <meta name="description" content="Independent educational research on NIFTY 50, SENSEX, and BANK NIFTY index options structure, volatility regimes, and position-sizing risk models." />
+  <meta property="og:title" content="Noble Research — Index Options Research &amp; Risk Architecture" />
+  <meta property="og:description" content="Educational case studies, volatility regime models, and an INR options lot-size &amp; risk-reward calculator for NIFTY 50, SENSEX, and BANK NIFTY." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Noble Research — Index Options Research &amp; Risk Architecture" />
+  <meta name="twitter:description" content="Independent educational derivatives research and quantitative risk tools for Indian index options." />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            ivory: '#F6F4EF',
+            champagne: {
+              100: '#F5EEDB',
+              200: '#E8D9B0',
+              400: '#C9A45C',
+              500: '#B48C3E',
+              600: '#8E6B27',
+              700: '#6E511B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F6F4EF;
+      color: #1C1917;
+    }
+    .glass-card {
+      background: #FFFFFF;
+      border: 1px solid #E5DFD2;
+      box-shadow: 0 8px 28px -12px rgba(28, 25, 23, 0.08);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #8E6B27 0%, #B48C3E 55%, #6E511B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    img, svg, canvas {
+      max-width: 100%;
+    }
+    @media (max-width: 767px) {
+      body {
+        font-size: 16px;
+      }
+      button, a, select, input[type="submit"] {
+        min-height: 44px;
+      }
+      input[type="text"], input[type="email"], input[type="number"], select {
+        font-size: 16px !important;
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body class="text-base antialiased selection:bg-champagne-200 selection:text-stone-900 overflow-x-hidden">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F6F4EF]/95 backdrop-blur-md border-b border-[#E5DFD2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-12 h-10 rounded-lg overflow-hidden bg-[#F6F4EF] flex items-center justify-center border border-[#E5DFD2]">
+            <img src="data:image/webp;base64,UklGRkIFAABXRUJQVlA4IDYFAACQHQCdASrAAIAAPlEmkEWjoiGhJhR5wHAKCWNu3V88sIihqPHkfb9Hs43zAOct5gPNq9K/oG/17/VdcFvTP7c5SZhLLY05zSI820zm0zm0qrhb/j2iJZXPHlwKgdDsRD7DJtplUy4BpBJ1NF+U8sJNqj4EDLtFrm9xlWTla+kYNy8lRHUqrX6haEBzYdpdFz5Q6x7CZdZagDaxnvwTDb/+rN3qcKhlDBUWvT+kRgd7t+Bff/7Z5ikOyBhbXD2p8snWgIh4kaG8iSUaAxsyeS7cqJyRj0N/yXEAD8gVHUfdIfKZHEXJRCFv1TT5OzuYTOHh663+mAD+/SUsYSVNob5XxMazMucmJFPjbLIWOFYR1W38jVvPJHm2ZkWRD59R92vPrrrUJraBRCMdL+7fbcz7T++4Wb7P+cliHsdQKeH06Q2aXMjkLyIJmji//BsgV8T+A4lStrj4wZCInDM+tKbQmtZkXMJyKlbSs1GjsahIhP+7NVntyvXOQBAvMZkgBvYYHtlbX8lXMbOM6cjMe5EsLkq7NIfYYakNf/ciJQQ5K+o76tyN325lM98TWU/6V/LZdJlioqpIE1s1Rs+bRa/v906kqClLmv9wy+bZOzYM6hQtWsO30BP0f/5lVjZBHZo2hCLrf/2VJkBrYhl1jcLabmWssbep/2UcwcoMF494R9R+YSDa2xIoWPXHnUaDlhMVqTzVTLDKWa5XmNa8OvGy4VfmMGdtvhT/Th+oAPIoaKtEDYh7w1gU7clJ2hlellzaN4REaNmMZNyJ8HJLA/45meIcbc7R+lOo9679yLOgwl+uhjBL1lNWIEU9KKsU9r+apyH0x+smonkcMQkF+ul3NjpFtS1SppIwSem4KTE3Hk2tcCDr3ITSEJl+9GSEd36ys6ctdJ8TiBGurGxWJqGPKqeqUXmiQGKi+A+5TznZJB1iRVnMNOOBBSHutgGBZ8nLT3yU0XISIqXaJeow3xwBKqqklRG1YWYwJlM/Hfum5FSmg6MJ9y8F/lbmSqlNwvN5Aoy/Lqh0FOJu617ATpPT0gg65wBD8dTIG64IhXKBZuJL0TGYu2tiP7tmzxTf3xH+ssWIyuG5iIaBcXNhIDLt66m8thxuL/dcHLEVeUwT2hOX4GNUJqAr5NjkZDUpCstb8ErDJIR9s2hexHoJDf7BQbMOmB5Zr5VWsOxhkBnS58QLwPMA77iUEr0IyiacV56AAvqdI+83eRg2YMVCGnfL2j63bPkJ/WXhwoRlPXVKp0uLH9dDKxJXEk1V8+1G+n+DRT+S/W5KZQceuwKEf6QXp+Z4QSECszIJMJAh4vOtimZJGc0BAlfI/O3XSBDPLmdCZ6LGHLX3pOcS5k3qGw2Kyr1a31CThHS2qtdxsScYy+Kh6cP6FvK28qtnTpgrP9QLxtQzNMu/p7nCeDToyXlXkYuHKr+ehvlR0nCXgtSCrSLqmDgN7Xg0h1m0IWhL13v3jjV3YidTQQXTwLtOVcjnILiSkl3hyNErh2MQOmmvfdXNnYOXbnje0cI5I/kpRhb/nlrBd66sgioku2B7B9AGMEpclQwazhc82PouKXxUdySo1+ezpTb/u6oOSq/QTwwLDpeLRK5CgN+85AIg/PpltlmShw8QcOfxtN6OulM7WOpBdp8hTMbFbzv25k+dAO7HY8U85YL0RqJ23y5dAnE8tKHYYI3tEqYT46/oAHE7es7rOnRXg/6Z9Bnx1tjl2Bpc0rL/M1NJuFVfC/H0RZlgSxQvuuy/hkNJXxWIgihtuO4PrfAAAA==" alt="Noble Research Logo" width="48" height="40" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <span class="font-bold text-stone-900 tracking-tight text-lg">Noble Research</span>
+            <span class="hidden sm:inline-block ml-2 text-[11px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-champagne-100 text-champagne-700 border border-champagne-200">Independent Research</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700">
+          <a href="#market" class="hover:text-champagne-700 transition-colors">Market Structure</a>
+          <a href="#signals" class="hover:text-champagne-700 transition-colors">Case Studies</a>
+          <a href="#calculator" class="hover:text-champagne-700 transition-colors">Risk Calculator</a>
+          <a href="#risk-playbook" class="hover:text-champagne-700 transition-colors">Risk Playbook</a>
+          <a href="#methodology" class="hover:text-champagne-700 transition-colors">Methodology</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button id="openDisclosureNavBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-700 hover:text-stone-900 border border-[#DCD5C7] hover:border-champagne-600 transition">
+            Disclosures
+          </button>
+          <a href="#community" class="px-4 py-2 rounded-lg text-xs font-semibold bg-champagne-600 hover:bg-champagne-700 text-white transition shadow-md shadow-champagne-600/15">
+            Join Research Feed
+          </a>
+        </div>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-stone-700 hover:bg-stone-200/60">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-[#E5DFD2] bg-[#F6F4EF] px-4 py-4 space-y-3 text-sm">
+      <a href="#market" class="flex items-center min-h-[44px] py-2 text-stone-700 hover:text-champagne-700">Market Structure</a>
+      <a href="#signals" class="flex items-center min-h-[44px] py-2 text-stone-700 hover:text-champagne-700">Case Studies</a>
+      <a href="#calculator" class="flex items-center min-h-[44px] py-2 text-stone-700 hover:text-champagne-700">Risk Calculator</a>
+      <a href="#risk-playbook" class="flex items-center min-h-[44px] py-2 text-stone-700 hover:text-champagne-700">Risk Playbook</a>
+      <a href="#methodology" class="flex items-center min-h-[44px] py-2 text-stone-700 hover:text-champagne-700">Methodology</a>
+      <div class="pt-2 flex gap-2">
+        <button id="openDisclosureMobileBtn" type="button" class="flex-1 py-2 rounded-lg border border-[#DCD5C7] text-stone-800 text-xs font-semibold">Disclosures</button>
+        <a href="#community" class="flex-1 py-2 rounded-lg bg-champagne-600 text-white text-center text-xs font-semibold">Join Research Feed</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[22rem] bg-champagne-400/15 blur-3xl rounded-full"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-100 border border-champagne-200 text-champagne-700 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-champagne-600"></span>
+              NIFTY 50 • SENSEX • BANK NIFTY Derivatives Research
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-[1.12]">
+              Precision <span class="gold-gradient">Index Options</span> &amp; Quantitative Risk Architecture
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone-600 max-w-2xl leading-relaxed">
+              Noble Research publishes rule-based index options research, volatility regime models, and historical case studies across NIFTY 50, SENSEX, and BANK NIFTY—built around capital preservation and disciplined execution.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#signals" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-champagne-600 hover:bg-champagne-700 text-white font-semibold text-sm transition shadow-lg shadow-champagne-600/20">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                Explore Case Studies
+              </a>
+              <a href="#calculator" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-[#EFECE4] border border-[#DCD5C7] text-stone-900 font-semibold text-sm transition">
+                <i data-lucide="calculator" class="w-4 h-4 text-champagne-700"></i>
+                Options Risk Calculator
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#E5DFD2] max-w-xl">
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-stone-900">1 : 2.3</div>
+                <div class="text-xs text-stone-600">Target R:R Benchmark</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-stone-900">1.0%</div>
+                <div class="text-xs text-stone-600">Max Premium Risk</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-champagne-700">3 Indices</div>
+                <div class="text-xs text-stone-600">NIFTY • SENSEX • BNF</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Chart Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-sm font-semibold text-stone-900">Illustrative R-Multiple Expectancy</h2>
+                  <p class="text-xs text-stone-600">Educational 1% risk-per-trade variance model (10 sample outcomes)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-champagne-100 text-champagne-700 border border-champagne-200 text-xs font-semibold">Simulation</span>
+              </div>
+              <div class="relative h-64">
+                <canvas id="heroEquityChart" role="img" aria-label="Line chart showing illustrative cumulative R-multiple variance across 10 simulated trades, fluctuating between -1R and +6.5R to demonstrate drawdown and recovery under 1% fixed risk."></canvas>
+              </div>
+              <p class="mt-3 text-[11px] text-stone-600 leading-relaxed">
+                Educational illustration showing realistic winning and losing streaks under 1% fixed fractional risk. Past or simulated outcomes do not indicate future returns.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indian Index Market Structure & Volatility Regimes -->
+    <section id="market" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2] bg-[#EFECE4]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Indian Derivatives Landscape</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">NIFTY 50, SENSEX &amp; BANK NIFTY Structure</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            Each benchmark index carries distinct constituent concentration, expiry cadence, and option-chain liquidity characteristics. Understanding the underlying structure prevents mismatched position sizing.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-champagne-700 bg-champagne-100 px-2.5 py-1 rounded-md border border-champagne-200">NSE Weekly (Tue)</span>
+              <i data-lucide="layers" class="w-4 h-4 text-champagne-700"></i>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">NIFTY 50 Index</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Broad 50-stock large-cap benchmark anchored by Financial Services, IT, Oil &amp; Gas, and Consumer majors. Offers NSE's sole weekly index expiry (Tuesdays) with deep option-chain liquidity.
+            </p>
+            <div class="pt-2 border-t border-[#EAE4D7] text-[11px] text-stone-600 flex justify-between">
+              <span>Lot Size: 65 units (Verify NSE)</span>
+              <span class="font-semibold text-stone-800">Moderate Beta</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-champagne-700 bg-champagne-100 px-2.5 py-1 rounded-md border border-champagne-200">BSE Weekly (Thu)</span>
+              <i data-lucide="compass" class="w-4 h-4 text-champagne-700"></i>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">BSE SENSEX</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Concentrated 30-constituent blue-chip index serving as BSE's weekly benchmark (Thursdays). Expiry sessions frequently exhibit sharp gamma expansions around round-number 500-point strikes.
+            </p>
+            <div class="pt-2 border-t border-[#EAE4D7] text-[11px] text-stone-600 flex justify-between">
+              <span>Lot Size: 20 units (Verify BSE)</span>
+              <span class="font-semibold text-stone-800">Focused Beta</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-champagne-700 bg-champagne-100 px-2.5 py-1 rounded-md border border-champagne-200">NSE Monthly</span>
+              <i data-lucide="zap" class="w-4 h-4 text-champagne-700"></i>
+            </div>
+            <h3 class="text-lg font-bold text-stone-900">BANK NIFTY</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              High-beta 14-stock banking index influenced by RBI rate expectations, bond yields, and PSU/private bank results. Trades on monthly and longer-dated cycles (weekly contracts ended Nov 2024).
+            </p>
+            <div class="pt-2 border-t border-[#EAE4D7] text-[11px] text-stone-600 flex justify-between">
+              <span>Lot Size: 30 units (Verify NSE)</span>
+              <span class="font-semibold text-stone-800">High Beta</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Volatility Regime Selector -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Interactive Volatility Regime Matrix</h3>
+              <p class="text-xs text-stone-600">Select an India VIX environment to inspect how option structures adapt.</p>
+            </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Volatility regime selector">
+              <button type="button" data-regime="low" aria-pressed="true" class="regime-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-champagne-600 text-white transition">Low VIX (&lt; 13)</button>
+              <button type="button" data-regime="normal" aria-pressed="false" class="regime-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200 transition">Balanced VIX (13–18)</button>
+              <button type="button" data-regime="high" aria-pressed="false" class="regime-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200 transition">Elevated VIX (&gt; 18)</button>
+            </div>
+          </div>
+
+          <div id="regimePanel" class="grid sm:grid-cols-3 gap-4 pt-2 border-t border-[#EAE4D7]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historical Case Studies Section -->
+    <section id="signals" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Educational Archive</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Historical Index Options Case Studies</h2>
+            <p class="text-sm text-stone-600 mt-1">Filter dated educational case studies by index or outcome. Click any card to inspect the full rationale.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="segmentFilter" aria-label="Filter by index" class="bg-white border border-[#DCD5C7] rounded-lg px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-champagne-600">
+              <option value="ALL">All Indices</option>
+              <option value="NIFTY">NIFTY 50</option>
+              <option value="SENSEX">SENSEX</option>
+              <option value="BANKNIFTY">BANK NIFTY</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter by outcome" class="bg-white border border-[#DCD5C7] rounded-lg px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-champagne-600">
+              <option value="ALL">All Outcomes</option>
+              <option value="TARGET">Target Reached</option>
+              <option value="STOPPED">Stopped Out</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="signalsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Position Size & Risk Calculator -->
+    <section id="calculator" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2] bg-[#EFECE4]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Quantitative Risk Lab</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Options Position Size &amp; R:R Calculator</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Before analyzing any NIFTY 50, SENSEX, or BANK NIFTY option setup, define your maximum premium risk first. Pick an index preset or enter custom lot sizes and option premiums to compute suggested lots and risk-reward ratio.
+            </p>
+            <div class="glass-card rounded-xl p-4 space-y-2 text-xs text-stone-600">
+              <div class="flex items-center gap-2 font-semibold text-champagne-700">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                Core Sizing Rule
+              </div>
+              <p class="text-stone-600 leading-relaxed">
+                Keeping premium risk between 0.5% and 1.5% of total capital ensures that a normal losing streak in volatile expiries never causes severe account drawdown.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5">
+            <div>
+              <span class="block text-xs font-medium text-stone-600 mb-2">Quick Index Lot-Size Preset (Verify Live Exchange Spec)</span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Index lot size presets">
+                <button type="button" data-lot="65" class="lot-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-champagne-600 text-white transition">NIFTY 50 (65)</button>
+                <button type="button" data-lot="30" class="lot-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200 transition">BANK NIFTY (30)</button>
+                <button type="button" data-lot="20" class="lot-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200 transition">SENSEX (20)</button>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calcCapital" class="block text-xs font-medium text-stone-700 mb-1.5">Trading Capital (₹)</label>
+                <input id="calcCapital" type="number" min="1000" step="1000" value="200000" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+              <div>
+                <label for="calcRiskPct" class="block text-xs font-medium text-stone-700 mb-1.5">Risk Per Setup (%)</label>
+                <input id="calcRiskPct" type="number" min="0.1" max="10" step="0.1" value="1.0" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+              <div>
+                <label for="calcLotSize" class="block text-xs font-medium text-stone-700 mb-1.5">Index Lot Size</label>
+                <input id="calcLotSize" type="number" min="1" step="1" value="65" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+              <div>
+                <label for="calcEntry" class="block text-xs font-medium text-stone-700 mb-1.5">Option Entry Premium (₹)</label>
+                <input id="calcEntry" type="number" min="1" step="0.5" value="140" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+              <div>
+                <label for="calcStop" class="block text-xs font-medium text-stone-700 mb-1.5">Stop-Loss Premium (₹)</label>
+                <input id="calcStop" type="number" min="0.5" step="0.5" value="115" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+              <div>
+                <label for="calcTarget" class="block text-xs font-medium text-stone-700 mb-1.5">Target Premium (₹)</label>
+                <input id="calcTarget" type="number" min="1" step="0.5" value="200" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+              </div>
+            </div>
+
+            <div id="calcWarning" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#E5DFD2]">
+              <div class="bg-[#F8F6F1] rounded-xl p-3.5 border border-[#EAE4D7]">
+                <div class="text-[11px] text-stone-600">Max Risk Budget</div>
+                <div id="outRiskAmt" class="text-lg font-bold text-champagne-700 mt-0.5">₹2,000</div>
+              </div>
+              <div class="bg-[#F8F6F1] rounded-xl p-3.5 border border-[#EAE4D7]">
+                <div class="text-[11px] text-stone-600">Suggested Lots (Qty)</div>
+                <div id="outQty" class="text-lg font-bold text-stone-900 mt-0.5">1 lot (65)</div>
+              </div>
+              <div class="bg-[#F8F6F1] rounded-xl p-3.5 border border-[#EAE4D7]">
+                <div class="text-[11px] text-stone-600">Premium Deployed</div>
+                <div id="outPosVal" class="text-lg font-bold text-stone-900 mt-0.5">₹9,100</div>
+              </div>
+              <div class="bg-[#F8F6F1] rounded-xl p-3.5 border border-[#EAE4D7]">
+                <div class="text-[11px] text-stone-600">Risk : Reward</div>
+                <div id="outRR" class="text-lg font-bold text-emerald-700 mt-0.5">1 : 2.40</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawdown Math Reference -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="text-base font-bold text-stone-900">Asymmetric Drawdown Recovery Reference</h3>
+              <p class="text-xs text-stone-600">Why capping single-trade losses is essential in leveraged index options.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#EAE4D7]">
+              <div class="text-xs text-stone-600">10% Capital Loss</div>
+              <div class="text-lg font-bold text-stone-900 mt-1">+11.1%</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Gain needed to recover</div>
+            </div>
+            <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#EAE4D7]">
+              <div class="text-xs text-stone-600">20% Capital Loss</div>
+              <div class="text-lg font-bold text-stone-900 mt-1">+25.0%</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Gain needed to recover</div>
+            </div>
+            <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#EAE4D7]">
+              <div class="text-xs text-stone-600">35% Capital Loss</div>
+              <div class="text-lg font-bold text-champagne-700 mt-1">+53.8%</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Gain needed to recover</div>
+            </div>
+            <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#EAE4D7]">
+              <div class="text-xs text-stone-600">50% Capital Loss</div>
+              <div class="text-lg font-bold text-rose-700 mt-1">+100.0%</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Gain needed to recover</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Options Risk Management Playbook -->
+    <section id="risk-playbook" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Risk Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Four Pillars of Index Options Risk Management</h2>
+          <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">
+            Consistent outcomes in NIFTY 50, SENSEX, and BANK NIFTY derivatives depend more on controlling tail risk and theta decay than predicting every market swing.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-champagne-100 border border-champagne-200 flex items-center justify-center text-champagne-700">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-stone-900">1. Theta Decay &amp; Strike Selection</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Far out-of-the-money (OTM) options carry steep time decay near expiry. Educational models focus on ATM/slightly ITM strikes or vertical spreads where Delta offsets Theta erosion.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-champagne-100 border border-champagne-200 flex items-center justify-center text-champagne-700">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-stone-900">2. Defined-Risk Spreads Over Naked Exposure</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Unhedged option selling exposes capital to overnight gap risk. Pairing short legs with protective wings (Bull Put / Bear Call Spreads or Iron Condors) caps worst-case loss.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-champagne-100 border border-champagne-200 flex items-center justify-center text-champagne-700">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-stone-900">3. Hard Premium Invalidation &amp; Slippage Buffer</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Never average down into a losing option position. Every setup requires a predefined premium stop-loss and accounts for bid-ask slippage during fast index spikes.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-lg bg-champagne-100 border border-champagne-200 flex items-center justify-center text-champagne-700">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-base font-bold text-stone-900">4. Macro Event &amp; Expiry Filters</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              RBI MPC announcements, Union Budget sessions, and major global inflation prints cause abrupt IV crush after the event. Reduce lot size ahead of binary catalysts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Regulatory Status -->
+    <section id="methodology" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2] bg-[#EFECE4]/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Framework &amp; Transparency</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Research Methodology</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Research methodology sections">
+          <button id="tab-btn-framework" type="button" role="tab" aria-selected="true" aria-controls="methodContent" data-tab="framework" class="method-tab px-4 py-2 rounded-lg text-xs font-semibold bg-champagne-600 text-white transition">
+            Options Framework
+          </button>
+          <button id="tab-btn-risk" type="button" role="tab" aria-selected="false" aria-controls="methodContent" data-tab="risk" class="method-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200/60 transition">
+            Risk Rules
+          </button>
+          <button id="tab-btn-regulatory" type="button" role="tab" aria-selected="false" aria-controls="methodContent" data-tab="regulatory" class="method-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#EFECE4] text-stone-700 hover:bg-stone-200/60 transition">
+            Registration &amp; Compliance
+          </button>
+        </div>
+
+        <div id="methodContent" role="tabpanel" aria-labelledby="tab-btn-framework" class="glass-card rounded-2xl p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+    <!-- Regulatory Status Callout -->
+    <section id="compliance" class="scroll-mt-20 py-10 border-t border-[#E5DFD2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-2xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex items-center gap-2 text-stone-800 font-semibold text-xs uppercase tracking-wider">
+              <i data-lucide="scale" class="w-4 h-4 text-champagne-700"></i>
+              Transparency &amp; Regulatory Disclosure
+            </div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Noble Research is an independent educational research website—not a registered company or a SEBI-registered Research Analyst (RA) or Investment Adviser (IA). All index option case studies, calculations, and metrics shown are illustrative and educational only, not investment advice.
+            </p>
+          </div>
+          <button id="openDisclosureComplianceBtn" type="button" class="px-4 py-2 rounded-lg bg-white hover:bg-[#EFECE4] border border-[#DCD5C7] text-stone-800 font-medium text-xs shrink-0 transition">
+            Full Disclosures
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Form (Netlify Forms + Honeypot) -->
+    <section id="community" class="scroll-mt-20 py-14 sm:py-20 border-t border-[#E5DFD2] bg-[#EFECE4]/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-700">Community Access</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Join the Free Educational Research Feed</h2>
+        <p class="text-sm text-stone-600">
+          Receive weekly NIFTY 50, SENSEX, and BANK NIFTY market structure notes and risk-management breakdowns.
+        </p>
+
+        <form id="joinForm" name="research-feed" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="glass-card rounded-2xl p-6 text-left space-y-4">
+          <input type="hidden" name="form-name" value="research-feed" />
+          <p class="hidden">
+            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="userName" class="block text-xs font-medium text-stone-700 mb-1.5">Full Name</label>
+              <input id="userName" name="name" type="text" required placeholder="e.g., Aarav Sharma" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+            </div>
+            <div>
+              <label for="userEmail" class="block text-xs font-medium text-stone-700 mb-1.5">Email Address</label>
+              <input id="userEmail" name="email" type="email" required placeholder="you@example.com" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600" />
+            </div>
+          </div>
+          <div>
+            <label for="userFocus" class="block text-xs font-medium text-stone-700 mb-1.5">Primary Market Interest</label>
+            <select id="userFocus" name="focus" class="w-full bg-[#F8F6F1] border border-[#DCD5C7] rounded-lg px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-champagne-600">
+              <option value="NIFTY 50 Index Options">NIFTY 50 Index Options</option>
+              <option value="SENSEX Index Options">SENSEX Index Options</option>
+              <option value="BANK NIFTY & Volatility">BANK NIFTY &amp; Options Risk Management</option>
+            </select>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-stone-600 cursor-pointer">
+            <input id="agreeCheckbox" type="checkbox" required class="mt-0.5 rounded border-[#DCD5C7] bg-[#F8F6F1] text-champagne-600 focus:ring-champagne-600" />
+            <span>I understand that Noble Research is an independent, non-SEBI-registered website and all content is strictly educational.</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-champagne-600 hover:bg-champagne-700 text-white font-semibold text-sm transition">
+            Request Educational Feed Access
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E5DFD2] py-8 px-4 text-xs text-stone-600">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <strong class="text-stone-800">Noble Research</strong> — Independent Index Options Research &amp; Educational Analytics (Not SEBI-Registered).
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#market" class="hover:text-champagne-700">Market Structure</a>
+        <a href="#signals" class="hover:text-champagne-700">Case Studies</a>
+        <a href="#calculator" class="hover:text-champagne-700">Calculator</a>
+        <button id="openDisclosureFooterBtn" type="button" class="hover:text-champagne-700 underline">Legal &amp; SEBI Disclaimer</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="signalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full mb-1.5"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-stone-900"></h3>
+          <p id="modalMeta" class="text-xs text-stone-600 mt-0.5"></p>
+        </div>
+        <button id="closeSignalModalBtn" type="button" aria-label="Close case study modal" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200/60">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="bg-[#F8F6F1] rounded-xl p-3 border border-[#E5DFD2]">
+          <div class="text-[11px] text-stone-600">Entry Zone</div>
+          <div id="modalEntry" class="text-sm font-bold text-stone-900 mt-0.5"></div>
+        </div>
+        <div class="bg-[#F8F6F1] rounded-xl p-3 border border-[#E5DFD2]">
+          <div class="text-[11px] text-stone-600">Invalidation (SL)</div>
+          <div id="modalStop" class="text-sm font-bold text-rose-700 mt-0.5"></div>
+        </div>
+        <div class="bg-[#F8F6F1] rounded-xl p-3 border border-[#E5DFD2]">
+          <div class="text-[11px] text-stone-600">Target Zone</div>
+          <div id="modalTarget" class="text-sm font-bold text-emerald-700 mt-0.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#E5DFD2] space-y-1.5">
+        <div class="text-xs font-semibold text-champagne-700">Technical &amp; Option-Chain Rationale</div>
+        <p id="modalRationale" class="text-xs text-stone-600 leading-relaxed"></p>
+      </div>
+
+      <div class="text-[11px] text-stone-600 bg-champagne-100/70 border border-champagne-200 rounded-lg p-3">
+        Historical educational derivatives case study only. Not a buy/sell recommendation.
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclosure Modal -->
+  <div id="disclosureModal" role="dialog" aria-modal="true" aria-labelledby="disclosureModalTitle" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-xl w-full p-6 space-y-4 border border-champagne-400 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="disclosureModalTitle" class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-champagne-700"></i>
+          Regulatory &amp; Educational Disclosure
+        </h3>
+        <button id="closeDisclosureBtn" type="button" aria-label="Close disclosure modal" class="min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200/60">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-stone-600 leading-relaxed">
+        <p>
+          <strong>1. Registration Status:</strong> Noble Research is an independent educational website and is <strong>not registered</strong> with the Securities and Exchange Board of India (SEBI) as a Research Analyst (RA) or Investment Adviser (IA), nor is it a legally incorporated company.
+        </p>
+        <p>
+          <strong>2. Educational Purpose Only:</strong> All historical index option case studies, volatility models, lot-size calculations, and simulations shown on this website are illustrative tools designed purely to teach derivatives structure and risk management.
+        </p>
+        <p>
+          <strong>3. No Investment Advice or Guarantees:</strong> Nothing on this website constitutes financial, legal, or investment advice. Trading in index options carries substantial risk of capital loss. Always consult a SEBI-registered financial adviser before making real-money market decisions.
+        </p>
+      </div>
+      <button id="ackDisclosureBtn" type="button" class="w-full py-2.5 rounded-xl bg-champagne-600 hover:bg-champagne-700 text-white font-semibold text-xs transition">
+        I Understand
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 bg-emerald-700 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const REGIMES = {
+      low: [
+        { label: 'Environment', value: 'Low Implied Volatility (India VIX < 13)', desc: 'Option premiums are relatively inexpensive, but directional follow-through can be slow and range-bound.' },
+        { label: 'Preferred Archetype', value: 'Debit Spreads & Calendar Ratios', desc: 'Bull Call or Bear Put spreads reduce net theta cost while capturing modest directional moves.' },
+        { label: 'Risk Guardrail', value: 'Avoid Far-OTM Buying', desc: 'Low VIX expansions can still stall before expiry; stick to ITM/ATM strikes with defined premium stops.' }
+      ],
+      normal: [
+        { label: 'Environment', value: 'Balanced Volatility (India VIX 13–18)', desc: 'Healthy two-way intraday liquidity across NIFTY 50 (Tue weekly), SENSEX (Thu weekly), and BANK NIFTY monthly contracts.' },
+        { label: 'Preferred Archetype', value: 'ATM Momentum & Hedged Credit Spreads', desc: 'Intraday VWAP/OI breakouts and defined-risk Iron Condors operate with balanced risk-reward.' },
+        { label: 'Risk Guardrail', value: '1.0% Capital Cap', desc: 'Maintain strict premium stop-losses and avoid overlapping correlated positions across NIFTY and BANK NIFTY.' }
+      ],
+      high: [
+        { label: 'Environment', value: 'Elevated Volatility (India VIX > 18)', desc: 'Option premiums carry rich extrinsic value and sharp two-sided swings around macro or policy catalysts.' },
+        { label: 'Preferred Archetype', value: 'Wide Defined-Risk Iron Flies / Spreads', desc: 'High IV favors defined-risk structures that benefit from volatility contraction rather than chasing spikes.' },
+        { label: 'Risk Guardrail', value: 'Cut Lot Size by 40–50%', desc: 'Wider stop-loss distances require smaller lot sizes to keep rupee risk constant per setup.' }
+      ]
+    };
+
+    const SIGNALS = [
+      {
+        id: 'sig-1',
+        symbol: 'NIFTY 50 • ATM Call Case Study',
+        segment: 'NIFTY',
+        dateLabel: 'Case Study · Nov 2026',
+        bias: 'Bullish',
+        timeframe: '15m Intraday',
+        status: 'TARGET',
+        entryLow: 138,
+        entryHigh: 144,
+        stop: 105,
+        target: 220,
+        rationale: 'Spot held above intraday VWAP with rising Put OI support at ATM-100 strike and controlled India VIX; invalidation level placed below VWAP.'
+      },
+      {
+        id: 'sig-2',
+        symbol: 'SENSEX • Bull Call Spread Study',
+        segment: 'SENSEX',
+        dateLabel: 'Case Study · Nov 2026',
+        bias: 'Bullish',
+        timeframe: 'Weekly Expiry',
+        status: 'TARGET',
+        entryLow: 185,
+        entryHigh: 195,
+        entryNote: 'Net Debit',
+        stop: 120,
+        target: 340,
+        rationale: 'Defined-risk vertical debit spread structured to reduce theta decay near Thursday weekly expiry after a higher-low breakout on 1H structure.'
+      },
+      {
+        id: 'sig-3',
+        symbol: 'BANK NIFTY • ATM Put Case Study',
+        segment: 'BANKNIFTY',
+        dateLabel: 'Case Study · Oct 2026',
+        bias: 'Bearish',
+        timeframe: 'Monthly Series',
+        status: 'TARGET',
+        entryLow: 260,
+        entryHigh: 275,
+        stop: 205,
+        target: 410,
+        rationale: 'Rejection from opening range high paired with heavy Call writing at round-number strike; strict premium stop-loss enforced.'
+      },
+      {
+        id: 'sig-4',
+        symbol: 'SENSEX • Bear Put Spread Study',
+        segment: 'SENSEX',
+        dateLabel: 'Case Study · Oct 2026',
+        bias: 'Bearish',
+        timeframe: '4H Swing',
+        status: 'TARGET',
+        entryLow: 210,
+        entryHigh: 220,
+        entryNote: 'Net Debit',
+        stop: 145,
+        target: 365,
+        rationale: 'Lower-high structure below 20-EMA on 1H chart with rising Call OI resistance; spread capped maximum theoretical loss at net debit.'
+      },
+      {
+        id: 'sig-5',
+        symbol: 'NIFTY 50 • Expiry Gamma Study',
+        segment: 'NIFTY',
+        dateLabel: 'Case Study · Sep 2026',
+        bias: 'Bullish',
+        timeframe: 'Intraday Scalp',
+        status: 'STOPPED',
+        entryLow: 88,
+        entryHigh: 92,
+        stop: 64,
+        target: 145,
+        rationale: 'Breakout attempt above mid-day consolidation failed due to sudden Call writing spike; exited cleanly at predefined premium stop.'
+      },
+      {
+        id: 'sig-6',
+        symbol: 'BANK NIFTY • Bull Call Spread',
+        segment: 'BANKNIFTY',
+        dateLabel: 'Case Study · Sep 2026',
+        bias: 'Bullish',
+        timeframe: 'Monthly Series',
+        status: 'STOPPED',
+        entryLow: 240,
+        entryHigh: 250,
+        entryNote: 'Net Debit',
+        stop: 170,
+        target: 415,
+        rationale: 'Early banking breadth faded ahead of bond-yield spike; vertical spread limited drawdown to the predefined stop level.'
+      }
+    ];
+
+    const METHOD_TABS = {
+      framework: {
+        title: 'Index Options Technical Framework',
+        points: [
+          'Index-first focus: Research covers NIFTY 50 (NSE Tuesday weekly & monthly), SENSEX (BSE Thursday weekly & monthly), and BANK NIFTY (NSE monthly contracts).',
+          'Options data & Greeks: Evaluates Open Interest (OI) shifts, Put-Call Ratio (PCR), India VIX, and theta decay before structuring setups.',
+          'Defined-risk emphasis: Prefers hedged spreads and strict premium-based stop-losses over unhedged exposure.'
+        ]
+      },
+      risk: {
+        title: 'Options Capital Preservation Rules',
+        points: [
+          'Premium-at-risk cap: Models limit maximum hypothetical loss to 0.5%–1.0% of total capital per option case study.',
+          'No averaging down on decaying options: Because theta accelerates near expiry, hitting the premium stop-loss ends the case study immediately.',
+          'Drawdown circuit breaker: Consecutive losses trigger reduced lot sizing in model simulations.'
+        ]
+      },
+      regulatory: {
+        title: 'Registration & Compliance Disclosure',
+        points: [
+          'Current status: Noble Research is an independent website—not a registered company and not a SEBI-registered Research Analyst (RA) or Investment Adviser (IA).',
+          'Operational boundary: All content on this site is strictly free and educational—never offering regulated advisory or guaranteed returns.',
+          'Future path: Any commercial advisory service requires formal business incorporation and SEBI registration prior to launch.'
+        ]
+      }
+    };
+
+    let lastFocusedEl = null;
+
+    function formatINR(val) {
+      return '₹' + Math.round(val).toLocaleString('en-IN');
+    }
+
+    function computeRR(sig) {
+      const mid = (sig.entryLow + sig.entryHigh) / 2;
+      const risk = Math.abs(mid - sig.stop);
+      const reward = Math.abs(sig.target - mid);
+      if (risk <= 0) return '1 : 0.00';
+      return '1 : ' + (reward / risk).toFixed(2);
+    }
+
+    function formatEntryRange(sig) {
+      return '₹' + sig.entryLow + ' – ₹' + sig.entryHigh + (sig.entryNote ? ' (' + sig.entryNote + ')' : '');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    function renderRegime(key) {
+      const items = REGIMES[key] || REGIMES.low;
+      const panel = document.getElementById('regimePanel');
+      panel.innerHTML = items.map(item => `
+        <div class="bg-[#F8F6F1] rounded-xl p-4 border border-[#EAE4D7] space-y-1">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-champagne-700">${item.label}</div>
+          <div class="text-sm font-bold text-stone-900">${item.value}</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.regime-btn').forEach(btn => {
+        const active = btn.dataset.regime === key;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.className = 'regime-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ' +
+          (active ? 'bg-champagne-600 text-white' : 'bg-[#EFECE4] text-stone-700 hover:bg-stone-200');
+      });
+    }
+
+    function renderSignals() {
+      const seg = document.getElementById('segmentFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const grid = document.getElementById('signalsGrid');
+
+      const filtered = SIGNALS.filter(s =>
+        (seg === 'ALL' || s.segment === seg) &&
+        (status === 'ALL' || s.status === status)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-stone-600 glass-card rounded-2xl">No case studies match the selected filters.</div>';
+        return;
+      }
+
+      const statusStyles = {
+        TARGET: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        STOPPED: 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+      const statusLabels = {
+        TARGET: 'Target Reached',
+        STOPPED: 'Stopped Out'
+      };
+
+      grid.innerHTML = filtered.map(sig => {
+        const rr = computeRR(sig);
+        const entryText = '₹' + sig.entryLow + '–₹' + sig.entryHigh;
+        return `
+          <article data-signal-id="${sig.id}" tabindex="0" role="button" aria-label="Inspect ${sig.symbol} breakdown" class="signal-card cursor-pointer glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-champagne-400 focus:outline-none focus:ring-2 focus:ring-champagne-600 transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${statusStyles[sig.status]}">
+                  ${statusLabels[sig.status]}
+                </span>
+                <span class="text-[11px] font-medium text-stone-600">${sig.dateLabel}</span>
+              </div>
+              <div>
+                <div class="text-xs font-medium ${sig.bias === 'Bullish' ? 'text-emerald-700' : 'text-rose-700'} mb-0.5">
+                  ${sig.bias} • ${sig.timeframe}
+                </div>
+                <h3 class="text-base font-bold text-stone-900">${sig.symbol}</h3>
+                <p class="text-xs text-stone-600 mt-1 line-clamp-2">${sig.rationale}</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="grid grid-cols-3 gap-2 text-center bg-[#F8F6F1] rounded-xl p-2.5 border border-[#EAE4D7] text-xs">
+                <div>
+                  <div class="text-[10px] text-stone-600">Entry</div>
+                  <div class="font-semibold text-stone-900 mt-0.5">${entryText}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-stone-600">Stop</div>
+                  <div class="font-semibold text-rose-700 mt-0.5">₹${sig.stop}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-stone-600">Target</div>
+                  <div class="font-semibold text-emerald-700 mt-0.5">₹${sig.target}</div>
+                </div>
+              </div>
+              <button type="button" data-signal-id="${sig.id}" class="view-signal-btn w-full py-2 rounded-lg bg-[#EFECE4] hover:bg-champagne-600 hover:text-white text-xs font-semibold text-stone-800 transition">
+                Inspect Breakdown (${rr})
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(modalEl, focusTarget) {
+      lastFocusedEl = document.activeElement;
+      modalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (focusTarget) focusTarget.focus();
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+        lastFocusedEl = null;
+      }
+    }
+
+    function openSignalModal(id) {
+      const sig = SIGNALS.find(s => s.id === id);
+      if (!sig) return;
+      const rr = computeRR(sig);
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = sig.dateLabel + ' • ' + sig.bias + ' • ' + sig.timeframe;
+      badge.className = 'inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full mb-1.5 ' +
+        (sig.bias === 'Bullish' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700');
+      document.getElementById('modalTitle').textContent = sig.symbol;
+      document.getElementById('modalMeta').textContent = 'Calculated Risk : Reward (from midpoint) — ' + rr;
+      document.getElementById('modalEntry').textContent = formatEntryRange(sig);
+      document.getElementById('modalStop').textContent = '₹' + sig.stop;
+      document.getElementById('modalTarget').textContent = '₹' + sig.target;
+      document.getElementById('modalRationale').textContent = sig.rationale;
+      openModal(document.getElementById('signalModal'), document.getElementById('closeSignalModalBtn'));
+    }
+
+    function updateCalculator() {
+      const capital = parseFloat(document.getElementById('calcCapital').value) || 0;
+      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
+      const lotSize = parseInt(document.getElementById('calcLotSize').value, 10) || 0;
+      const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
+      const stop = parseFloat(document.getElementById('calcStop').value) || 0;
+      const target = parseFloat(document.getElementById('calcTarget').value) || 0;
+
+      const warnEl = document.getElementById('calcWarning');
+      const riskPerUnit = Math.abs(entry - stop);
+      const rewardPerUnit = Math.abs(target - entry);
+
+      if (capital <= 0 || riskPct <= 0 || lotSize <= 0 || entry <= 0 || riskPerUnit === 0) {
+        warnEl.textContent = 'Enter valid positive values where Entry and Stop-Loss premiums are different.';
+        warnEl.classList.remove('hidden');
+        document.getElementById('outRiskAmt').textContent = '—';
+        document.getElementById('outQty').textContent = '—';
+        document.getElementById('outPosVal').textContent = '—';
+        document.getElementById('outRR').textContent = '—';
+        return;
+      }
+
+      const maxRiskAmt = capital * (riskPct / 100);
+      const riskPerLot = riskPerUnit * lotSize;
+      const lots = Math.floor(maxRiskAmt / riskPerLot);
+      const qty = lots * lotSize;
+      const posVal = qty * entry;
+      const rr = (rewardPerUnit / riskPerUnit).toFixed(2);
+
+      const warnings = [];
+      if (entry > stop && target <= entry) {
+        warnings.push('For a long setup (Stop-Loss below Entry), Target premium should be higher than Entry.');
+      } else if (entry < stop && target >= entry) {
+        warnings.push('For a short setup (Stop-Loss above Entry), Target premium should be lower than Entry.');
+      }
+      if (lots === 0) {
+        warnings.push('One lot risks ' + formatINR(riskPerLot) + ', which exceeds your ' + formatINR(maxRiskAmt) + ' risk budget.');
+      }
+
+      if (warnings.length > 0) {
+        warnEl.textContent = warnings.join(' ');
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+
+      document.getElementById('outRiskAmt').textContent = formatINR(maxRiskAmt);
+      document.getElementById('outQty').textContent = lots + ' lot' + (lots === 1 ? '' : 's') + ' (' + qty.toLocaleString('en-IN') + ')';
+      document.getElementById('outPosVal').textContent = formatINR(posVal);
+      document.getElementById('outRR').textContent = '1 : ' + rr;
+    }
+
+    function renderMethodTab(key) {
+      const data = METHOD_TABS[key] || METHOD_TABS.framework;
+      const container = document.getElementById('methodContent');
+      container.setAttribute('aria-labelledby', 'tab-btn-' + key);
+      container.innerHTML = `
+        <h3 class="text-lg font-bold text-stone-900 mb-4">${data.title}</h3>
+        <ul class="space-y-3 text-sm text-stone-600">
+          ${data.points.map(pt => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne-600 mt-2 shrink-0"></span>
+              <span>${pt}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+
+      document.querySelectorAll('.method-tab').forEach(btn => {
+        const active = btn.dataset.tab === key;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = 'method-tab px-4 py-2 rounded-lg text-xs font-semibold transition ' +
+          (active ? 'bg-champagne-600 text-white' : 'bg-[#EFECE4] text-stone-700 hover:bg-stone-200/60');
+      });
+    }
+
+    function initChart() {
+      const canvas = document.getElementById('heroEquityChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10'],
+          datasets: [{
+            label: 'Cumulative R-Multiple',
+            data: [1.0, 0.0, -1.0, 1.3, 0.3, 2.6, 1.6, 3.8, 2.8, 5.1],
+            borderColor: '#8E6B27',
+            backgroundColor: 'rgba(142, 107, 39, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.25,
+            pointRadius: 3.5,
+            pointBackgroundColor: '#B48C3E'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ' ' + ctx.parsed.y.toFixed(1) + 'R'
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(28,25,23,0.06)' },
+              ticks: { color: '#57534E', font: { size: 11 } }
+            },
+            y: {
+              grid: { color: 'rgba(28,25,23,0.06)' },
+              ticks: {
+                color: '#57534E',
+                font: { size: 11 },
+                callback: (v) => v + 'R'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      renderRegime('low');
+      renderSignals();
+      updateCalculator();
+      renderMethodTab('framework');
+      initChart();
+
+      document.querySelectorAll('.regime-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderRegime(btn.dataset.regime));
+      });
+
+      document.querySelectorAll('.lot-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('calcLotSize').value = btn.dataset.lot;
+          document.querySelectorAll('.lot-preset-btn').forEach(b => {
+            const active = b === btn;
+            b.className = 'lot-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
+              (active ? 'bg-champagne-600 text-white' : 'bg-[#EFECE4] text-stone-700 hover:bg-stone-200');
+          });
+          updateCalculator();
+        });
+      });
+
+      document.getElementById('segmentFilter').addEventListener('change', renderSignals);
+      document.getElementById('statusFilter').addEventListener('change', renderSignals);
+
+      const grid = document.getElementById('signalsGrid');
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-signal-id]');
+        if (card) openSignalModal(card.dataset.signalId);
+      });
+      grid.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('.signal-card');
+          if (card) {
+            e.preventDefault();
+            openSignalModal(card.dataset.signalId);
+          }
+        }
+      });
+
+      ['calcCapital', 'calcRiskPct', 'calcLotSize', 'calcEntry', 'calcStop', 'calcTarget'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalculator);
+      });
+
+      document.querySelectorAll('.method-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderMethodTab(btn.dataset.tab));
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const disclosureModal = document.getElementById('disclosureModal');
+      const signalModal = document.getElementById('signalModal');
+
+      [
+        'openDisclosureNavBtn',
+        'openDisclosureMobileBtn',
+        'openDisclosureComplianceBtn',
+        'openDisclosureFooterBtn'
+      ].forEach(id => document.getElementById(id).addEventListener('click', () => {
+        openModal(disclosureModal, document.getElementById('closeDisclosureBtn'));
+      }));
+
+      document.getElementById('closeDisclosureBtn').addEventListener('click', () => closeModal(disclosureModal));
+      document.getElementById('ackDisclosureBtn').addEventListener('click', () => closeModal(disclosureModal));
+      document.getElementById('closeSignalModalBtn').addEventListener('click', () => closeModal(signalModal));
+
+      [signalModal, disclosureModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!signalModal.classList.contains('hidden')) closeModal(signalModal);
+          if (!disclosureModal.classList.contains('hidden')) closeModal(disclosureModal);
+        }
+      });
+
+      document.getElementById('joinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const name = document.getElementById('userName').value.trim();
+        const formData = new FormData(form);
+        try {
+          await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString()
+          });
+        } catch (err) {}
+        form.reset();
+        showToast('Thanks ' + name + '! Your educational feed request has been submitted.');
+      });
+    });
+  </script>
+</body>
+</html>
